@@ -1,0 +1,328 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --ink: #2b2b2b;
+  --bg: #ffffff;
+  --bg-raised: #f9f9f9;
+  --muted: #666;
+  --rule: #eee;
+  --accent: #04AA6D;
+}
+
+body {
+  font-family: 'Source Serif 4', Georgia, serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.6;
+}
+
+.wordmark, .hero-kicker, .section-label, .nav-link-top,
+.ticket-eyebrow, h1, .cta-button {
+  font-family: 'JetBrains Mono', 'Consolas', monospace;
+}
+
+/* ---- Hero ---- */
+.hero {
+  padding: 0 6vw 60px;
+  border-bottom: 1px solid var(--rule);
+  background-color: #f3f2f0;
+}
+.hero-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 0;
+}
+.wordmark {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.wordmark-dot { font-weight: 300; color: var(--accent); }
+.nav-link-top {
+  color: var(--accent);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  border-bottom: 1px solid transparent;
+}
+.nav-link-top:hover { border-bottom-color: var(--accent); }
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 0.9fr;
+  gap: 40px;
+  align-items: center;
+  padding-top: 40px;
+}
+
+.hero-kicker {
+  color: var(--accent);
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  margin-bottom: 22px;
+}
+
+h1 {
+  font-size: clamp(2.4rem, 5.5vw, 4rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+  text-wrap: balance;
+  color: var(--ink);
+}
+.accent { color: var(--accent); }
+
+.hero-lede {
+  max-width: 46ch;
+  margin-top: 24px;
+  font-size: 18px;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+
+.hero-art {
+  width: 100%;
+  max-width: 300px;
+  justify-self: end;
+}
+
+/* ---- Benefits ---- */
+.benefits {
+  position: relative;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 70px 6vw 60px;
+  text-align: center;
+  overflow: hidden;
+  min-height: 640px;
+}
+.benefits-main {
+  position: relative;
+  z-index: 1;
+  max-width: 760px;
+  margin: 0 auto;
+}
+.benefits h2 {
+  font-family: 'JetBrains Mono', 'Consolas', monospace;
+  color: var(--ink);
+  font-size: 26px;
+  margin-bottom: 32px;
+}
+.benefits-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  text-align: left;
+}
+.benefit-card {
+  position: relative;
+  background: linear-gradient(180deg, #ffffff, #f9f9f9);
+  border: 1px solid var(--rule);
+  border-top: 3px solid var(--accent);
+  border-radius: 8px;
+  padding: 22px;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+.benefit-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent);
+  box-shadow: 0 10px 24px rgba(4,170,109,0.14);
+}
+.benefit-card .index {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  font-family: 'JetBrains Mono', 'Consolas', monospace;
+  font-size: 11px;
+  color: var(--rule);
+  font-weight: 700;
+}
+.icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  font-size: 22px;
+  background: #e7f7f1;
+  border-radius: 8px;
+  margin-bottom: 12px;
+}
+.benefit-card h3 {
+  font-family: 'JetBrains Mono', 'Consolas', monospace;
+  color: var(--accent);
+  font-size: 17px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+.benefit-card p {
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* ---- Typing code background: 5 independent snippets ---- */
+.code-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+.code-type {
+  position: absolute;
+  font-family: 'JetBrains Mono', 'Consolas', monospace;
+  font-size: clamp(14px, 1.4vw, 19px);
+  line-height: 1.9;
+  color: #4b4b4b;
+  max-width: 34ch;
+}
+.code-type .w {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(3px);
+  animation-name: word-cycle;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-delay: var(--d);
+  position: relative;
+}
+.code-type .w::after {
+  content: "";
+  position: absolute;
+  right: -3px;
+  top: 0.15em;
+  width: 2px;
+  height: 1em;
+  background: var(--accent);
+  opacity: 0;
+  animation-name: cursor-cycle;
+  animation-timing-function: steps(1);
+  animation-iteration-count: infinite;
+  animation-delay: var(--d);
+}
+
+.snippet-1 { top: 4%;  left: 0%;   }
+.snippet-2 { top: 24%; right: 0%;  }
+.snippet-3 { top: 48%; left: 0%;   }
+.snippet-4 { top: 66%; right: 0%;  }
+.snippet-5 { top: 86%; left: 0%;   }
+
+.snippet-1 .w, .snippet-1 .w::after { animation-duration: 11s; }
+.snippet-2 .w, .snippet-2 .w::after { animation-duration: 14s; }
+.snippet-3 .w, .snippet-3 .w::after { animation-duration: 9s; }
+.snippet-4 .w, .snippet-4 .w::after { animation-duration: 12.5s; }
+.snippet-5 .w, .snippet-5 .w::after { animation-duration: 10.5s; }
+
+/* word appears quickly, holds visible, then disappears -- each word's
+   own animation-delay (set inline per span) staggers this timeline,
+   producing a left-to-right, top-to-bottom typing cascade */
+@keyframes word-cycle {
+  0%   { opacity: 0; transform: translateY(3px); }
+  4%   { opacity: 1; transform: translateY(0); }
+  60%  { opacity: 1; transform: translateY(0); }
+  68%  { opacity: 0; transform: translateY(-2px); }
+  100% { opacity: 0; transform: translateY(-2px); }
+}
+
+/* cursor only blinks briefly right as its word is being "typed",
+   then goes dark -- so it reads as traveling with the active word
+   instead of sitting fixed and blinking the whole time */
+@keyframes cursor-cycle {
+  0%   { opacity: 0; }
+  1%   { opacity: 1; }
+  3%   { opacity: 0; }
+  4.5% { opacity: 1; }
+  6%   { opacity: 0; }
+  100% { opacity: 0; }
+}
+
+.code-bg .tok-kw   { color: #c678dd; }
+.code-bg .tok-type { color: #56b6c2; }
+.code-bg .tok-fn   { color: #61afef; }
+.code-bg .tok-str  { color: #98c379; }
+.code-bg .tok-num  { color: #d19a66; }
+.code-bg .tok-name { color: #e5c07b; }
+
+@media (max-width: 860px) {
+  .code-bg { display: none; }
+  .benefits-main { max-width: 100%; }
+  .benefits-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 520px) {
+  .benefits-grid { grid-template-columns: 1fr; }
+}
+
+/* ---- CTA ---- */
+.cta {
+  padding: 50px 6vw 80px;
+  display: flex;
+  justify-content: center;
+  background-color: #f3f2f0;
+}
+.ticket {
+  background: var(--bg-raised);
+  border: 1px dashed #ccc;
+  border-radius: 6px;
+  padding: 44px 52px;
+  text-align: center;
+  max-width: 520px;
+  width: 100%;
+}
+.ticket-eyebrow {
+  color: var(--accent);
+  font-size: 13px;
+  margin-bottom: 14px;
+}
+.cta h2 {
+  font-family: 'JetBrains Mono', 'Consolas', monospace;
+  font-size: 26px;
+  font-weight: 600;
+  margin-bottom: 26px;
+  text-wrap: balance;
+  color: var(--ink);
+}
+.cta-button {
+  display: inline-block;
+  background: var(--accent);
+  color: white;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 15px;
+  padding: 16px 36px;
+  border-radius: 4px;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), background 0.2s ease;
+}
+.cta-button:hover {
+  background: #038f5c;
+  transform: translateY(-2px);
+}
+
+/* ---- Footer ---- */
+.footer {
+  text-align: center;
+  padding: 24px;
+  color: var(--muted);
+  font-size: 13px;
+  border-top: 1px solid var(--rule);
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 860px) {
+  .hero-grid { grid-template-columns: 1fr; }
+  .hero-art {
+    max-width: 200px;
+    justify-self: start;
+    margin-top: 24px;
+  }
+}
+
+@media (max-width: 520px) {
+  .hero { padding: 0 20px 40px; }
+  .hero-nav { padding: 16px 0; }
+  .benefits { padding: 50px 20px 30px; }
+  .ticket { padding: 32px 24px; }
+  .cta { padding: 30px 16px 60px; }
+}

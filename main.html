@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Java Tutorial</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a href="index.html" class="logo">Java<span class="logo-accent">Tutorial</span></a>
+    <input class="search" type="text" placeholder="Search modules..." id="searchBox">
+  </div>
+</header>
+
+<div class="layout">
+  <nav class="sidebar" id="sidebar">
+    <a href="#m1" class="nav-link active" data-target="m1">MODULE 1<br><span>Basic Elements of Java</span></a>
+    <a href="#m2" class="nav-link" data-target="m2">MODULE 2<br><span>Basics of a Java Program</span></a>
+    <a href="#m3" class="nav-link" data-target="m3">MODULE 3<br><span>Operators</span></a>
+    <a href="#m4" class="nav-link" data-target="m4">MODULE 4<br><span>Expressions</span></a>
+    <a href="#m5" class="nav-link" data-target="m5">MODULE 5<br><span>Keyboard and Screen I/O</span></a>
+    <a href="#m6" class="nav-link" data-target="m6">MODULE 6<br><span>Control Structures: Selection</span></a>
+    <a href="#m7" class="nav-link" data-target="m7">MODULE 7<br><span>Control Structures: Repetition</span></a>
+    <a href="#m8" class="nav-link" data-target="m8">MODULE 8<br><span>Strings</span></a>
+    <a href="#m9" class="nav-link" data-target="m9">MODULE 9<br><span>Arrays in Java</span></a>
+    <a href="#m10" class="nav-link" data-target="m10">MODULE 10<br><span>Functions and Parameter Passing</span></a>
+  </nav>
+
+  <main class="content">
+
+    <section id="m1" class="module active">
+      <h1>Module 1: Basic Elements of Java</h1>
+      <p>Module 1 covers the foundational concepts of computer programming and the Java environment -- what a program is, how it gets translated into something a machine can run, and how a solution gets planned before any code is written.</p>
+
+      <h2>Core Definitions</h2>
+      <ul>
+        <li><strong>Computer Program:</strong> a sequence of statements designed to accomplish a specific task.</li>
+        <li><strong>Programming:</strong> the process of planning and creating a program.</li>
+        <li><strong>Programmers:</strong> individuals who design and write programs.</li>
+      </ul>
+
+      <h2>Programming Languages and Translation</h2>
+      <p>Computers use different levels of language that require translation to function:</p>
+      <ul>
+        <li><strong>High-Level Language:</strong> modern languages like Java, Python, and C++, designed to be easy for humans to read and use.</li>
+        <li><strong>Low-Level Language:</strong>
+          <ul>
+            <li><strong>Machine Language:</strong> the only language a computer can understand directly.</li>
+            <li><strong>Assembly Language:</strong> a symbolic version of machine language that is easier for people to read.</li>
+          </ul>
+        </li>
+        <li><strong>Translation Tools:</strong>
+          <ul>
+            <li><strong>Compiler:</strong> translates high-level language into machine language (in Java, this results in bytecode).</li>
+            <li><strong>Interpreter:</strong> translates and executes portions of code one at a time.</li>
+            <li><strong>Assembler:</strong> translates assembly language into machine language.</li>
+          </ul>
+        </li>
+      </ul>
+
+      <div class="flowchart-diagram">
+        <svg viewBox="0 0 720 140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Translation pipeline: source code through compiler to bytecode through interpreter to machine code">
+          <defs>
+            <marker id="arrowT1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0 0 L10 5 L0 10 z" fill="#04AA6D"/>
+            </marker>
+          </defs>
+          <rect x="10" y="45" width="130" height="50" rx="4" fill="none" stroke="#04AA6D" stroke-width="2"/>
+          <text x="75" y="75" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#2D3748">Source Code</text>
+
+          <line x1="140" y1="70" x2="188" y2="70" stroke="#04AA6D" stroke-width="2" marker-end="url(#arrowT1)"/>
+          <text x="164" y="60" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#666">Compiler</text>
+
+          <rect x="190" y="45" width="140" height="50" rx="4" fill="none" stroke="#04AA6D" stroke-width="2"/>
+          <text x="260" y="75" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#2D3748">Bytecode</text>
+
+          <line x1="330" y1="70" x2="378" y2="70" stroke="#04AA6D" stroke-width="2" marker-end="url(#arrowT1)"/>
+          <text x="354" y="60" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#666">runs on</text>
+
+          <rect x="380" y="45" width="180" height="50" rx="4" fill="none" stroke="#04AA6D" stroke-width="2"/>
+          <text x="470" y="66" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#2D3748">JVM (Interpreter)</text>
+          <text x="470" y="82" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#666">executes bytecode one piece at a time</text>
+
+          <line x1="560" y1="70" x2="608" y2="70" stroke="#04AA6D" stroke-width="2" marker-end="url(#arrowT1)"/>
+
+          <rect x="610" y="45" width="100" height="50" rx="4" fill="none" stroke="#04AA6D" stroke-width="2"/>
+          <text x="660" y="75" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#2D3748">Output</text>
+        </svg>
+      </div>
+
+      <h2>Java Program Types</h2>
+      <ul>
+        <li><strong>Applications:</strong> regular, standalone programs.</li>
+        <li><strong>Applets:</strong> small applications, often designed for specific web-based tasks.</li>
+      </ul>
+
+      <h2>Algorithms</h2>
+      <p>An algorithm is a step-by-step, finite problem-solving process -- a set of directions for solving a problem. There are two common ways to represent one:</p>
+      <ul>
+        <li><strong>Pseudocode:</strong> an informal, "text-based" mixture of English and Java used to develop the logic of a program.</li>
+        <li><strong>Flowchart:</strong> a pictorial or visual representation of an algorithm using specific symbols.</li>
+      </ul>
+
+      <h2>Key Flowchart Symbols</h2>
+      <div class="flowchart-diagram">
+        <svg viewBox="0 0 720 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Flowchart symbol legend: terminator, input/output, decision, process, database">
+          <defs>
+            <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0 0 L10 5 L0 10 z" fill="#04AA6D"/>
+            </marker>
+          </defs>
+
+          <!-- Terminator -->
+          <ellipse cx="70" cy="40" rx="55" ry="24" fill="none" stroke="#04AA6D" stroke-width="2"/>
+          <text x="70" y="45" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#2D3748">Start</text>
+
+          <line x1="70" y1="64" x2="70" y2="96" stroke="#04AA6D" stroke-width="2" marker-end="url(#arrow)"/>
+
+          <!-- Input/Output (rhombus) -->
+          <polygon points="30,100 130,100 110,140 10,140" fill="none" stroke="#04AA6D" stroke-width="2"/>
+          <text x="70" y="124" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#2D3748">Read Input</text>
+
+          <line x1="70" y1="140" x2="70" y2="172" stroke="#04AA6D" stroke-width="2" marker-end="url(#arrow)"/>
+
+          <!-- Decision (diamond) -->
+          <polygon points="70,176 120,206 70,236 20,206" fill="none" stroke="#04AA6D" stroke-width="2"/>
+          <text x="70" y="210" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#2D3748">Valid?</text>
+
+          <!-- branch to process -->
+          <line x1="120" y1="206" x2="230" y2="206" stroke="#04AA6D" stroke-width="2" marker-end="url(#arrow)"/>
+          <text x="175" y="198" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#666">yes</text>
+
+          <!-- Process (rectangle) -->
+          <rect x="232" y="181" width="120" height="50" rx="2" fill="none" stroke="#04AA6D" stroke-width="2"/>
+          <text x="292" y="211" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#2D3748">Process Data</text>
+
+          <line x1="352" y1="206" x2="410" y2="206" stroke="#04AA6D" stroke-width="2" marker-end="url(#arrow)"/>
+
+          <!-- Database (cylinder) -->
+          <path d="M412 190 a30 8 0 0 1 60 0 v32 a30 8 0 0 1 -60 0 z" fill="none" stroke="#04AA6D" stroke-width="2"/>
+          <path d="M412 190 a30 8 0 0 0 60 0" fill="none" stroke="#04AA6D" stroke-width="2"/>
+          <text x="442" y="212" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#2D3748">Database</text>
+
+          <line x1="472" y1="206" x2="530" y2="206" stroke="#04AA6D" stroke-width="2" marker-end="url(#arrow)"/>
+
+          <!-- Terminator end -->
+          <ellipse cx="600" cy="206" rx="55" ry="24" fill="none" stroke="#04AA6D" stroke-width="2"/>
+          <text x="600" y="211" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#2D3748">Stop</text>
+
+          <!-- no branch -->
+          <line x1="20" y1="206" x2="20" y2="70" stroke="#04AA6D" stroke-width="2"/>
+          <line x1="20" y1="70" x2="42" y2="40" stroke="#04AA6D" stroke-width="2" marker-end="url(#arrow)"/>
+          <text x="10" y="120" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#666" transform="rotate(-90 10 120)">no</text>
+        </svg>
+      </div>
+      <table class="ref-table">
+        <tr><th>Symbol</th><th>Shape</th><th>Meaning</th></tr>
+        <tr><td>Terminator</td><td>Oval</td><td>Marks the start and stop points of a program.</td></tr>
+        <tr><td>Arrow</td><td>Line with arrowhead</td><td>Shows the direction of the process flow.</td></tr>
+        <tr><td>Process</td><td>Rectangle</td><td>Represents a specific process step or activity.</td></tr>
+        <tr><td>Decision</td><td>Diamond</td><td>Indicates a decision point.</td></tr>
+        <tr><td>Input/Output</td><td>Rhombus (parallelogram)</td><td>Represents data used as inputs or outputs.</td></tr>
+        <tr><td>Database</td><td>Cylinder</td><td>Represents a database.</td></tr>
+      </table>
+
+      <h2>Programming Methodologies</h2>
+      <p>This refers to the approach used to analyze problems and plan software development:</p>
+      <ul>
+        <li><strong>Procedural Programming:</strong> the problem is broken down into separate procedures or blocks of code that perform one task each. Best suited for small, simple programs.</li>
+        <li><strong>Object-Oriented Programming (OOP):</strong> the solution centers on "entities" or "objects," focusing on how these entities store data, behave, and interact with one another.</li>
+      </ul>
+    </section>
+
+    <section id="m2" class="module">
+      <h1>Module 2: Basics of a Java Program</h1>
+      <p>Module 2 introduces the fundamental syntax and structure of Java code -- the pieces a program is written from, how the JVM finds where to start, and how data gets named and stored.</p>
+
+      <h2>Java Program Components</h2>
+      <ul>
+        <li><strong>Literal Strings:</strong> a series of characters that appear in output exactly as entered, such as <code>"First Java Program"</code>.</li>
+        <li><strong>Comments:</strong> used to document the program. The compiler ignores them.
+          <ul>
+            <li><strong>Single-line:</strong> starts with <code>//</code> and can be placed anywhere on a line.</li>
+            <li><strong>Multiple-line:</strong> enclosed between <code>/*</code> and <code>*/</code>.</li>
+          </ul>
+        </li>
+        <li><strong>Special Symbols:</strong> mathematical operators (<code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>), punctuation marks (like the comma), and comparison symbols (<code>&lt;=</code>, <code>!=</code>, <code>==</code>, <code>&gt;=</code>).</li>
+      </ul>
+      <div class="codebox">
+<pre><code class="language-java">// single-line comment
+System.out.println("First Java Program");
+
+/* multiple-line
+   comment */</code></pre>
+      </div>
+
+      <h2>Identifiers and Keywords</h2>
+      <ul>
+        <li><strong>Identifiers:</strong> names given to variables, constants, and methods. They must consist of letters, digits, underscores (<code>_</code>), or dollar signs (<code>$</code>); must begin with a letter, underscore, or dollar sign (never a digit); and cannot contain spaces.</li>
+        <li><strong>Reserved Words (Keywords):</strong> words like <code>public</code>, <code>static</code>, <code>void</code>, <code>int</code>, and <code>boolean</code> that have predefined meanings in Java. They are always lowercase and cannot be redefined by the programmer.</li>
+      </ul>
+
+      <h2>The main Method Breakdown</h2>
+      <p>The <code>main()</code> method is the mandatory starting point for the Java Virtual Machine (JVM) to execute a program.</p>
+      <div class="flowchart-diagram">
+        <svg viewBox="0 0 720 170" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Annotated main method signature showing the role of each keyword">
+          <text x="20" y="35" font-family="JetBrains Mono, monospace" font-size="16" fill="#2D3748" xml:space="preserve">public static void main(String[] args)</text>
+
+          <line x1="44" y1="42" x2="44" y2="65" stroke="#04AA6D" stroke-width="1.5"/>
+          <text x="44" y="80" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#666">visible to JVM</text>
+
+          <line x1="111" y1="42" x2="111" y2="100" stroke="#04AA6D" stroke-width="1.5"/>
+          <text x="111" y="115" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#666">no object needed</text>
+
+          <line x1="169" y1="42" x2="169" y2="65" stroke="#04AA6D" stroke-width="1.5"/>
+          <text x="169" y="80" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#666">returns nothing</text>
+
+          <line x1="217" y1="42" x2="217" y2="100" stroke="#04AA6D" stroke-width="1.5"/>
+          <text x="217" y="115" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#666">entry point name</text>
+
+          <line x1="351" y1="42" x2="351" y2="65" stroke="#04AA6D" stroke-width="1.5"/>
+          <text x="351" y="80" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#666">command-line args</text>
+        </svg>
+      </div>
+
+      <div class="codebox">
+<pre><code class="language-java">public class HelloWorld {
+    public static void main(String[] args) {
+        System.out.println("Hello, world!");
+    }
+}</code></pre>
+      </div>
+      <table class="ref-table">
+        <tr><th>Component</th><th>Role</th></tr>
+        <tr><td>public</td><td>An access specifier that allows the JVM to find the starting point.</td></tr>
+        <tr><td>static</td><td>Allows the method to be called without creating a specific object.</td></tr>
+        <tr><td>void</td><td>Indicates the method does not return any value.</td></tr>
+        <tr><td>String args[]</td><td>A parameter that allows the program to accept a group of strings as command-line arguments.</td></tr>
+      </table>
+
+      <h2>Data Types</h2>
+      <p>Java defines a data type as a set of values and the operations that can be performed on them. The primitive data types fall into three categories:</p>
+      <table class="ref-table">
+        <tr><th>Category</th><th>Deals With</th><th>Types</th></tr>
+        <tr><td>Integral</td><td>Integers (whole numbers) and characters</td><td>byte, short, int, long, char</td></tr>
+        <tr><td>Floating-point</td><td>Decimal numbers</td><td>float, double</td></tr>
+        <tr><td>Boolean</td><td>Logical values</td><td>boolean (true or false)</td></tr>
+      </table>
+
+      <h2>Variables and Constants</h2>
+      <ul>
+        <li><strong>Variables:</strong> named memory locations where values can be stored and changed while a program is running. Declaring one requires a data type and an identifier, and it can optionally be initialized at the same time.</li>
+        <li><strong>Constants:</strong> data items whose values cannot be changed during program execution. Named constants are declared using the <code>final</code> keyword; by convention their identifiers are written in all uppercase with underscores.</li>
+      </ul>
+      <div class="codebox">
+<pre><code class="language-java">int a;
+int a = 10;
+
+final double PI = 3.14159;</code></pre>
+      </div>
+    </section>
+
+    <section id="m3" class="module">
+      <h1>Module 3: Operators</h1>
+      <p>Module 3 details how Java performs data manipulations -- the symbols that act on values, how they're classified, and the four major families they fall into.</p>
+
+      <h2>Core Definitions</h2>
+      <ul>
+        <li><strong>Operators:</strong> symbols that perform data manipulations on one or more input variables.</li>
+        <li><strong>Operands:</strong> the input variables or values that an operator acts upon -- in the expression <code>2 + 3</code>, the operands are <code>2</code> and <code>3</code>.</li>
+      </ul>
+
+      <h2>Classification by Number of Operands</h2>
+      <ul>
+        <li><strong>Unary:</strong> functions with one operand.</li>
+        <li><strong>Binary:</strong> functions with two operands.</li>
+        <li><strong>Ternary:</strong> functions with three operands.</li>
+      </ul>
+
+      <h2>Arithmetic Operators</h2>
+      <p>Used for basic mathematical calculations on numerical values.</p>
+      <table class="ref-table">
+        <tr><th>Operator</th><th>Meaning</th></tr>
+        <tr><td>+</td><td>Addition</td></tr>
+        <tr><td>-</td><td>Subtraction</td></tr>
+        <tr><td>*</td><td>Multiplication</td></tr>
+        <tr><td>/</td><td>Division</td></tr>
+        <tr><td>%</td><td>Modulo -- returns the remainder after integer division</td></tr>
+      </table>
+      <div class="codebox">
+<pre><code class="language-java">int result = 8 % 3;   // 2</code></pre>
+      </div>
+
+      <h2>Relational Operators</h2>
+      <p>Usually binary operators, these check the relationship between two values and typically return a boolean result.</p>
+      <table class="ref-table">
+        <tr><th>Operator</th><th>Meaning</th></tr>
+        <tr><td>&gt;</td><td>Greater than</td></tr>
+        <tr><td>&gt;=</td><td>Greater than or equals</td></tr>
+        <tr><td>&lt;</td><td>Less than</td></tr>
+        <tr><td>&lt;=</td><td>Less than or equals</td></tr>
+        <tr><td>==</td><td>Equal</td></tr>
+        <tr><td>!=</td><td>Not equal</td></tr>
+      </table>
+
+      <h2>Logical Operators</h2>
+      <p>Also known as boolean operators, these are evaluated from left to right and return a boolean result based on expressions.</p>
+      <table class="ref-table">
+        <tr><th>Operator</th><th>Meaning</th></tr>
+        <tr><td>&amp;&amp;</td><td>Conditional AND -- true if both operands are true</td></tr>
+        <tr><td>||</td><td>Conditional OR -- true if at least one operand is true</td></tr>
+        <tr><td>^</td><td>Logical XOR -- true if exactly one operand is true</td></tr>
+        <tr><td>!</td><td>Unary NOT -- reverses the boolean value</td></tr>
+      </table>
+      <div class="codebox">
+<pre><code class="language-java">boolean result = (age >= 18) && (hasID == true);
+boolean either = (score > 90) || (bonus > 0);
+boolean flip = !isAbsent;</code></pre>
+      </div>
+
+      <h2>Assignment Operators</h2>
+      <p>These assign values to variables.</p>
+      <ul>
+        <li><strong>=</strong> Standard assignment.</li>
+        <li><strong>Compound Assignments:</strong> operators like <code>+=</code>, <code>-=</code>, <code>*=</code>, <code>/=</code>, and <code>%=</code> perform an arithmetic operation and assign the result to the variable in one step -- <code>weight += 2</code> is equivalent to <code>weight = weight + 2</code>.</li>
+        <li><strong>Increment/Decrement:</strong> <code>++</code> adds 1 to the variable, <code>--</code> subtracts 1 from the variable.</li>
+      </ul>
+      <div class="codebox">
+<pre><code class="language-java">int total = 10;
+total += 5;  // total = 15
+total -= 2;  // total = 13
+total *= 2;  // total = 26</code></pre>
+      </div>
+    </section>
+
+    <section id="m4" class="module">
+      <h1>Module 4: Expressions</h1>
+      <p>Module 4 focuses on how Java evaluates combinations of different data types and logical conditions.</p>
+
+      <h2>Mixed Expressions</h2>
+      <p>A mixed expression is an expression that contains operands of different data types, such as a combination of integers and floating-point numbers. A few rules govern how they're evaluated:</p>
+      <ul>
+        <li><strong>Same Data Types:</strong> if an operator has operands of the same type (e.g., two integers), the result matches that type. Integer division yields an integer result.</li>
+        <li><strong>Different Data Types:</strong> if an operator has one integer and one floating-point number, the integer is temporarily treated as a floating-point number (with a decimal of zero) for the calculation. The result is always a floating-point number.</li>
+        <li><strong>Precedence:</strong> the entire expression follows standard precedence rules -- multiplication, division, and modulus are evaluated before addition and subtraction. Operators with the same level of precedence are evaluated left to right.</li>
+      </ul>
+      <div class="codebox">
+<pre><code class="language-java">int a = 7;
+int b = 2;
+
+int wholeResult = a / b;        // 3  -- same type, integer division
+double mixedResult = a / 2.0;   // 3.5 -- int promoted to double
+
+int result = 4 + 3 * 2;         // 10, not 14 -- precedence</code></pre>
+      </div>
+
+      <div class="flowchart-diagram">
+        <svg viewBox="0 0 500 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Order of evaluation for 4 plus 3 times 2, showing multiplication happens first">
+          <defs>
+            <marker id="arrowE1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M0 0 L10 5 L0 10 z" fill="#04AA6D"/>
+            </marker>
+          </defs>
+          <text x="250" y="30" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="16" fill="#2D3748">4 + 3 * 2</text>
+
+          <circle cx="330" cy="90" r="26" fill="none" stroke="#04AA6D" stroke-width="2"/>
+          <text x="330" y="95" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" fill="#2D3748">3 * 2</text>
+          <text x="330" y="130" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#666">Step 1 → 6</text>
+
+          <line x1="330" y1="116" x2="240" y2="150" stroke="#04AA6D" stroke-width="2" marker-end="url(#arrowE1)"/>
+
+          <circle cx="200" cy="160" r="30" fill="none" stroke="#04AA6D" stroke-width="2"/>
+          <text x="200" y="165" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" fill="#2D3748">4 + 6</text>
+          <text x="80" y="165" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#666">Step 2 → 10</text>
+
+          <line x1="250" y1="40" x2="330" y2="66" stroke="#666" stroke-width="1" stroke-dasharray="3,3"/>
+          <line x1="250" y1="40" x2="200" y2="132" stroke="#666" stroke-width="1" stroke-dasharray="3,3"/>
+        </svg>
+      </div>
+
+      <h2>Logical Expressions</h2>
+      <p>Logical expressions, also known as boolean expressions, are used to perform comparisons and always result in a value of either <code>true</code> or <code>false</code>.</p>
+      <ul>
+        <li><strong>Data Type:</strong> because they result in true or false, they are represented by the <code>boolean</code> data type.</li>
+        <li><strong>Composition:</strong> these expressions are made up of logical operators (like <code>&amp;&amp;</code> or <code>||</code>) and relational expressions (like <code>4 &gt; 4</code>).</li>
+      </ul>
+      <div class="codebox">
+<pre><code class="language-java">boolean result = (4 > 4 || 3 < 1) && (11 > 4 || 2 < 5);
+// (false || false) && (true || false)
+// false && true
+// result = false</code></pre>
+      </div>
+      <p>This evaluates to <code>false</code> because the first grouping, <code>(4 &gt; 4 || 3 &lt; 1)</code>, is false -- and an AND operation starting with false always results in false.</p>
+    </section>
+
+    <section id="m5" class="module">
+      <h1>Module 5: Keyboard and Screen I/O</h1>
+      <p>Module 5 explains how a Java program interacts with the user -- reading input from the keyboard and displaying formatted output on screen.</p>
+
+      <h2>The Scanner Class</h2>
+      <p>The <code>Scanner</code> class, found in the <code>java.util</code> package, is used to read data from the standard input device (usually the keyboard) and store it into variables.</p>
+      <ul>
+        <li><strong>Importing:</strong> to use it, you must first import the class with <code>import java.util.Scanner;</code> or <code>import java.util.*;</code> at the beginning of your program.</li>
+        <li><strong>Creation:</strong> you must create a Scanner object and connect it to the <code>System.in</code> object, e.g. <code>Scanner input = new Scanner(System.in);</code>.</li>
+        <li><strong>Tokens:</strong> the Scanner class retrieves values as tokens, which are sets of characters separated by whitespace.</li>
+      </ul>
+      <div class="codebox">
+<pre><code class="language-java">import java.util.Scanner;
+
+Scanner input = new Scanner(System.in);
+System.out.print("Enter your name: ");
+String name = input.nextLine();
+System.out.print("Enter your age: ");
+int age = input.nextInt();
+System.out.println("Hi " + name + ", age " + age);</code></pre>
+      </div>
+
+      <h2>Common Scanner Methods</h2>
+      <table class="ref-table">
+        <tr><th>Method</th><th>Retrieves</th></tr>
+        <tr><td>nextInt()</td><td>Input as an int</td></tr>
+        <tr><td>nextDouble()</td><td>Input as a double</td></tr>
+        <tr><td>nextFloat()</td><td>Input as a float</td></tr>
+        <tr><td>nextLine()</td><td>The next full line of data, as a String</td></tr>
+        <tr><td>next()</td><td>The next complete token, as a String</td></tr>
+      </table>
+      <p>There is no <code>nextChar()</code> method. To get a single character, use <code>nextLine()</code> to get the string, then <code>charAt()</code> to pull out the character.</p>
+
+      <h2>Screen Output</h2>
+      <ul>
+        <li><strong>System.out.println:</strong> displays the output and then advances to a new line.</li>
+        <li><strong>System.out.print:</strong> displays the output but does not advance to a new line; subsequent output appears on the same line.</li>
+      </ul>
+      <div class="codebox">
+<pre><code class="language-java">System.out.print("No newline after this");
+System.out.println("This has a newline after it");</code></pre>
+      </div>
+
+      <h2>Formatted Output with printf</h2>
+      <p>The <code>printf</code> method allows output in a specific format, similar to C. It uses format specifiers to define how data should be displayed:</p>
+      <table class="ref-table">
+        <tr><th>Specifier</th><th>Displays</th></tr>
+        <tr><td>%c</td><td>A single character</td></tr>
+        <tr><td>%d</td><td>A decimal integer</td></tr>
+        <tr><td>%f</td><td>A floating-point number (e.g. %.2f for two digits after the decimal)</td></tr>
+        <tr><td>%s</td><td>A string</td></tr>
+        <tr><td>%e</td><td>A floating-point number in exponential format</td></tr>
+      </table>
+      <div class="codebox">
+<pre><code class="language-java">System.out.printf("Score: %d, GPA: %.2f%n", 95, 3.75);</code></pre>
+      </div>
+    </section>
+
+    <section id="m6" class="module">
+      <h1>Module 6: Control Structures — Selection</h1>
+      <p>Module 6 explains how Java programs can make decisions and alter the flow of execution based on specific conditions.</p>
+
+      <h2>Types of Program Processing</h2>
+      <p>A computer can process a program in three ways:</p>
+      <ul>
+        <li><strong>In sequence:</strong> executing statements one after the other.</li>
+        <li><strong>By selection (branch):</strong> making a choice to follow one path or another.</li>
+        <li><strong>By repetition (loop):</strong> executing a statement over and over until a condition is met.</li>
+      </ul>
+
+      <h2>One-Way Selection (if)</h2>
+      <p>Executes a block of code only if a specific condition is true. If the expression evaluates to true, the statements execute; if false, they are skipped.</p>
+      <div class="codebox">
+<pre><code class="language-java">if (grade >= 90) {
+    System.out.println("A");
+}</code></pre>
+      </div>
+
+      <h2>Two-Way Selection (if...else)</h2>
+      <p>Chooses between two alternatives. If the expression is true, statement 1 executes; if it is false, statement 2 executes.</p>
+      <div class="codebox">
+<pre><code class="language-java">if (grade >= 90) {
+    System.out.println("A");
+} else {
+    System.out.println("Needs improvement");
+}</code></pre>
+      </div>
+      <p><strong>Compound (Block of) Statements:</strong> to execute multiple statements within a selection structure, they must be enclosed in braces <code>{ }</code>, which makes them function as a single unit.</p>
+
+      <h2>Multiple Selections: Nested if</h2>
+      <p>When more than two alternatives are needed, an <code>if...else</code> statement can be placed inside another. Java always associates an <code>else</code> with the most recent incomplete <code>if</code> that hasn't been paired yet.</p>
+      <div class="codebox">
+<pre><code class="language-java">if (grade >= 90) {
+    System.out.println("A");
+} else if (grade >= 80) {
+    System.out.println("B");
+} else {
+    System.out.println("Needs improvement");
+}</code></pre>
+      </div>
+
+      <h2>Short-Circuit Evaluation</h2>
+      <p>Java evaluates logical expressions from left to right and stops as soon as the final value (true or false) can be determined.</p>
+      <ul>
+        <li>In an <code>||</code> (OR) expression, if the first operand is true, the computer stops -- the whole expression must be true.</li>
+        <li>In an <code>&amp;&amp;</code> (AND) expression, if the first operand is false, the computer stops -- the whole expression must be false.</li>
+      </ul>
+
+      <div class="flowchart-diagram">
+        <svg viewBox="0 0 720 160" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Short circuit evaluation for AND and OR expressions">
+          <defs>
+            <marker id="arrowS1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M0 0 L10 5 L0 10 z" fill="#04AA6D"/>
+            </marker>
+          </defs>
+
+          <text x="20" y="25" font-family="JetBrains Mono, monospace" font-size="12" fill="#2D3748">left &amp;&amp; right</text>
+          <rect x="20" y="35" width="90" height="40" rx="4" fill="none" stroke="#04AA6D" stroke-width="2"/>
+          <text x="65" y="60" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#2D3748">left</text>
+          <line x1="110" y1="55" x2="150" y2="55" stroke="#04AA6D" stroke-width="2" marker-end="url(#arrowS1)"/>
+          <text x="130" y="45" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#666">false</text>
+          <rect x="152" y="35" width="140" height="40" rx="4" fill="none" stroke="#04AA6D" stroke-width="2"/>
+          <text x="222" y="60" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#2D3748">stop → false</text>
+          <text x="65" y="98" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#666">true → checks right</text>
+
+          <text x="400" y="25" font-family="JetBrains Mono, monospace" font-size="12" fill="#2D3748">left || right</text>
+          <rect x="400" y="35" width="90" height="40" rx="4" fill="none" stroke="#04AA6D" stroke-width="2"/>
+          <text x="445" y="60" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#2D3748">left</text>
+          <line x1="490" y1="55" x2="530" y2="55" stroke="#04AA6D" stroke-width="2" marker-end="url(#arrowS1)"/>
+          <text x="510" y="45" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#666">true</text>
+          <rect x="532" y="35" width="140" height="40" rx="4" fill="none" stroke="#04AA6D" stroke-width="2"/>
+          <text x="602" y="60" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#2D3748">stop → true</text>
+          <text x="445" y="98" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#666">false → checks right</text>
+        </svg>
+      </div>
+
+      <h2>Switch Structures</h2>
+      <p>The <code>switch</code> structure provides an alternative to long <code>if...else</code> chains when choosing from many alternatives. The expression being evaluated must be of type <code>byte</code>, <code>short</code>, <code>int</code>, or <code>char</code>.</p>
+      <ul>
+        <li>The value of the expression is matched against case labels.</li>
+        <li><strong>break:</strong> causes the program to exit the switch structure immediately. Without a <code>break</code>, the program "falls through" and executes subsequent cases.</li>
+        <li><strong>default:</strong> this optional label executes if none of the other case values match the expression.</li>
+      </ul>
+      <div class="codebox">
+<pre><code class="language-java">switch (day) {
+    case 1:
+        System.out.println("Monday");
+        break;
+    case 2:
+        System.out.println("Tuesday");
+        break;
+    default:
+        System.out.println("Another day");
+}</code></pre>
+      </div>
+    </section>
+
+    <section id="m7" class="module">
+      <h1>Module 7: Control Structures — Repetition</h1>
+      <p>Module 7 covers how Java programs repeat a set of statements multiple times using structures called loops.</p>
+
+      <h2>Core Concept of Repetition</h2>
+      <ul>
+        <li><strong>Repetition (Looping):</strong> a control structure that allows a program to execute a statement or a block of statements over and over until certain conditions are met.</li>
+        <li><strong>Loop Control Variable:</strong> a variable whose value determines whether the loop execution continues or stops.</li>
+        <li><strong>Infinite Loop:</strong> a loop that continues to execute endlessly because its loop condition never becomes false.</li>
+      </ul>
+
+      <h2>The while Loop</h2>
+      <p>Repeatedly executes a statement as long as a logical expression (condition) remains true. It's an <em>entry-condition</em> loop -- the condition is evaluated before the body executes, so if it's initially false, the body never runs. Syntax: <code>while (logical expression) statement</code>.</p>
+      <div class="codebox">
+<pre><code class="language-java">int count = 0;
+while (count < 5) {
+    System.out.println(count);
+    count++;
+}</code></pre>
+      </div>
+
+      <div class="flowchart-diagram">
+        <svg viewBox="0 0 480 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="While loop flow diagram: check condition, if true run the loop body and go back to check again, if false exit the loop">
+          <defs>
+            <marker id="arrowW1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+              <path d="M0 0 L10 5 L0 10 z" fill="#04AA6D"/>
+            </marker>
+          </defs>
+
+          <!-- Start -->
+          <ellipse cx="150" cy="30" rx="55" ry="22" fill="none" stroke="#04AA6D" stroke-width="2"/>
+          <text x="150" y="35" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#2D3748">Start</text>
+
+          <line x1="150" y1="52" x2="150" y2="82" stroke="#04AA6D" stroke-width="2" marker-end="url(#arrowW1)"/>
+
+          <!-- Decision -->
+          <polygon points="150,86 220,130 150,174 80,130" fill="none" stroke="#04AA6D" stroke-width="2"/>
+          <text x="150" y="126" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#2D3748">count</text>
+          <text x="150" y="140" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#2D3748">&lt; 5 ?</text>
+
+          <!-- true path: right, down to body -->
+          <line x1="220" y1="130" x2="330" y2="130" stroke="#04AA6D" stroke-width="2" marker-end="url(#arrowW1)"/>
+          <text x="270" y="120" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#04AA6D">TRUE</text>
+
+          <rect x="330" y="105" width="130" height="50" rx="4" fill="none" stroke="#04AA6D" stroke-width="2"/>
+          <text x="395" y="127" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#2D3748">print(count)</text>
+          <text x="395" y="143" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#2D3748">count++</text>
+
+          <!-- loop back: body bottom -> down -> left -> up into decision top -->
+          <line x1="395" y1="155" x2="395" y2="230" stroke="#04AA6D" stroke-width="2"/>
+          <line x1="395" y1="230" x2="150" y2="230" stroke="#04AA6D" stroke-width="2"/>
+          <line x1="150" y1="230" x2="150" y2="178" stroke="#04AA6D" stroke-width="2" marker-end="url(#arrowW1)"/>
+          <text x="270" y="222" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#666">loop back and check again</text>
+
+          <!-- false path: straight down -->
+          <line x1="150" y1="174" x2="150" y2="250" stroke="#04AA6D" stroke-width="2" marker-end="url(#arrowW1)"/>
+          <text x="175" y="200" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#666">FALSE</text>
+
+          <!-- Stop -->
+          <ellipse cx="150" cy="272" rx="55" ry="22" fill="none" stroke="#04AA6D" stroke-width="2"/>
+          <text x="150" y="277" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#2D3748">Stop</text>
+        </svg>
+      </div>
+
+      <h2>The for Loop</h2>
+      <p>Typically used when the number of iterations is known in advance; it simplifies managing the loop control variable. Syntax: <code>for (initial expression; logical expression; update expression) statement</code>.</p>
+      <ul>
+        <li>The initial expression executes once (usually initializing a variable).</li>
+        <li>The logical expression is evaluated.</li>
+        <li>If true, the loop body executes, followed by the update expression.</li>
+        <li>The process repeats from the logical expression evaluation until the condition becomes false.</li>
+      </ul>
+      <div class="codebox">
+<pre><code class="language-java">for (int i = 1; i <= 5; i++) {
+    System.out.println("Count: " + i);
+}</code></pre>
+      </div>
+
+      <h2>The do...while Loop</h2>
+      <p>Ensures that the loop body executes at least once. Unlike the <code>while</code> loop, the body executes first, and then the logical expression is evaluated -- as long as it's true, the loop repeats. Syntax: <code>do statement while (logical expression);</code>.</p>
+      <div class="codebox">
+<pre><code class="language-java">int i = 0;
+do {
+    System.out.println(i);
+    i++;
+} while (i < 5);</code></pre>
+      </div>
+
+      <h2>Flow Control Statements</h2>
+      <ul>
+        <li><strong>break:</strong> used to immediately exit from a loop or a <code>switch</code> structure. When executed in a loop, the program continues from the first statement after the loop.</li>
+        <li><strong>continue:</strong> used in <code>while</code>, <code>for</code>, and <code>do...while</code> structures to skip the remaining statements in the current iteration and proceed directly to the next iteration.</li>
+      </ul>
+      <div class="codebox">
+<pre><code class="language-java">for (int i = 0; i < 10; i++) {
+    if (i == 5) break;      // exits the loop entirely
+    if (i % 2 == 0) continue; // skips to the next iteration
+    System.out.println(i);
+}</code></pre>
+      </div>
+
+      <h2>Nested Control Structures</h2>
+      <p>Control statements that are placed inside another control statement. Java allows nesting at many levels, such as a <code>for</code> loop inside an <code>if...else</code> statement, or a loop inside another loop (e.g., for creating a multiplication table).</p>
+      <div class="codebox">
+<pre><code class="language-java">for (int i = 1; i <= 3; i++) {
+    for (int j = 1; j <= 3; j++) {
+        System.out.print((i * j) + " ");
+    }
+    System.out.println();
+}</code></pre>
+      </div>
+    </section>
+
+    <section id="m8" class="module">
+      <h1>Module 8: Strings</h1>
+      <p>Module 8 focuses on how Java handles sequences of characters and the various methods available to manipulate them.</p>
+
+      <h2>Core Concepts</h2>
+      <ul>
+        <li><strong>Definition:</strong> a string is a sequence of characters. In Java, strings are objects, not primitive data types.</li>
+        <li><strong>The String Class:</strong> Java provides the <code>String</code> class within the <code>java.lang</code> package to create and manipulate strings.</li>
+        <li><strong>Indexing:</strong> every character in a string has a specific position called an index. The position of the first character always starts at index 0.</li>
+        <li><strong>Length:</strong> the total number of characters a string contains -- e.g., <code>"Sunny Day"</code> has a length of 9.</li>
+      </ul>
+
+      <h2>Creating Strings</h2>
+      <ul>
+        <li><strong>Direct Assignment:</strong> assigning a string literal (text enclosed in double quotes) directly to a String variable, e.g. <code>String str = "Hello";</code>.</li>
+        <li><strong>Using the new Keyword:</strong> creating a String object using the <code>String</code> constructor, e.g. <code>String str = new String("Hello");</code>.</li>
+        <li><strong>String Literals:</strong> these are constants. When the JVM encounters identical string literals, they share the same memory location to save space.</li>
+      </ul>
+      <div class="codebox">
+<pre><code class="language-java">String first = "Java";                  // direct assignment
+String second = new String("Programming"); // using new
+String full = first + " " + second;</code></pre>
+      </div>
+
+      <h2>String Immutability</h2>
+      <p>Unlike primitive data types, the <code>String</code> class is immutable -- once a String object is created, its contents cannot be changed. You can perform operations on a string, but those methods return a <em>new</em> string rather than modifying the original.</p>
+
+      <h2>Comparing Strings</h2>
+      <ul>
+        <li><strong>The == Operator:</strong> compares the references (memory locations) of the objects. It returns true only if both variables point to the exact same object in memory.</li>
+        <li><strong>The equals() Method:</strong> compares the actual content of the two strings. It returns true if the sequences of characters are identical, even if stored in different memory locations.</li>
+      </ul>
+      <div class="codebox">
+<pre><code class="language-java">String a = new String("Java");
+String b = new String("Java");
+
+System.out.println(a == b);        // false -- different objects in memory
+System.out.println(a.equals(b));   // true  -- same content</code></pre>
+      </div>
+
+      <div class="flowchart-diagram">
+        <svg viewBox="0 0 600 170" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Memory diagram showing two String objects created with new pointing to separate memory locations">
+          <defs>
+            <marker id="arrowM1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M0 0 L10 5 L0 10 z" fill="#04AA6D"/>
+            </marker>
+          </defs>
+          <rect x="20" y="20" width="80" height="36" rx="4" fill="none" stroke="#04AA6D" stroke-width="2"/>
+          <text x="60" y="43" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#2D3748">a</text>
+          <rect x="20" y="100" width="80" height="36" rx="4" fill="none" stroke="#04AA6D" stroke-width="2"/>
+          <text x="60" y="123" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#2D3748">b</text>
+
+          <line x1="100" y1="38" x2="220" y2="38" stroke="#04AA6D" stroke-width="2" marker-end="url(#arrowM1)"/>
+          <line x1="100" y1="118" x2="220" y2="118" stroke="#04AA6D" stroke-width="2" marker-end="url(#arrowM1)"/>
+
+          <rect x="222" y="20" width="150" height="36" rx="4" fill="#f9f9f9" stroke="#04AA6D" stroke-width="2"/>
+          <text x="297" y="43" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#2D3748">"Java" (object #1)</text>
+          <rect x="222" y="100" width="150" height="36" rx="4" fill="#f9f9f9" stroke="#04AA6D" stroke-width="2"/>
+          <text x="297" y="123" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#2D3748">"Java" (object #2)</text>
+
+          <text x="470" y="43" font-family="JetBrains Mono, monospace" font-size="11" fill="#666">a == b : false</text>
+          <text x="470" y="123" font-family="JetBrains Mono, monospace" font-size="11" fill="#666">a.equals(b) : true</text>
+          <text x="297" y="80" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#666">two objects, same characters</text>
+        </svg>
+      </div>
+
+      <h2>Key String Methods</h2>
+      <table class="ref-table">
+        <tr><th>Method</th><th>Purpose</th></tr>
+        <tr><td>charAt(index)</td><td>Returns the character at the specified index</td></tr>
+        <tr><td>length()</td><td>Returns the total number of characters in the string</td></tr>
+        <tr><td>toUpperCase() / toLowerCase()</td><td>Returns a new string converted to upper or lower case</td></tr>
+        <tr><td>concat(string)</td><td>Returns a new string that appends the parameter to the end of the original</td></tr>
+        <tr><td>indexOf(string)</td><td>Returns the index of the first occurrence of a specified substring</td></tr>
+        <tr><td>substring(start, end)</td><td>Returns a new string from start up to (not including) end</td></tr>
+        <tr><td>trim()</td><td>Returns a new string with leading and trailing whitespace removed</td></tr>
+        <tr><td>equalsIgnoreCase(string)</td><td>Compares two strings for equality, ignoring case</td></tr>
+        <tr><td>compareTo(string)</td><td>Compares strings lexicographically, returning an integer</td></tr>
+      </table>
+      <div class="codebox">
+<pre><code class="language-java">String name = "Java Programming";
+System.out.println(name.length());          // 16
+System.out.println(name.substring(0, 4));   // Java
+System.out.println(name.toUpperCase());     // JAVA PROGRAMMING</code></pre>
+      </div>
+    </section>
+
+    <section id="m9" class="module">
+      <h1>Module 9: Arrays in Java</h1>
+      <p>Module 9 covers how to handle collections of data under a single name.</p>
+
+      <h2>Array Definition</h2>
+      <ul>
+        <li>An array is a collection (sequence) of a fixed number of variables called elements or components.</li>
+        <li>All elements within a single array must be of the same data type.</li>
+        <li><strong>Indexing:</strong> elements are accessed via an index that starts at 0 and ends at total array size minus 1.</li>
+      </ul>
+
+      <div class="flowchart-diagram">
+        <svg viewBox="0 0 460 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Array of five elements with index labels zero through four">
+          <rect x="20" y="20" width="80" height="50" fill="none" stroke="#04AA6D" stroke-width="2"/>
+          <rect x="100" y="20" width="80" height="50" fill="none" stroke="#04AA6D" stroke-width="2"/>
+          <rect x="180" y="20" width="80" height="50" fill="none" stroke="#04AA6D" stroke-width="2"/>
+          <rect x="260" y="20" width="80" height="50" fill="none" stroke="#04AA6D" stroke-width="2"/>
+          <rect x="340" y="20" width="80" height="50" fill="none" stroke="#04AA6D" stroke-width="2"/>
+          <text x="60" y="50" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#2D3748">90</text>
+          <text x="140" y="50" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#2D3748">85</text>
+          <text x="220" y="50" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#2D3748">78</text>
+          <text x="300" y="50" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#2D3748">92</text>
+          <text x="380" y="50" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#2D3748">88</text>
+          <text x="60" y="88" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#666">[0]</text>
+          <text x="140" y="88" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#666">[1]</text>
+          <text x="220" y="88" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#666">[2]</text>
+          <text x="300" y="88" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#666">[3]</text>
+          <text x="380" y="88" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#666">[4]</text>
+        </svg>
+      </div>
+
+      <h2>One-Dimensional Arrays</h2>
+      <ul>
+        <li><strong>Declaration:</strong> requires a type and a name -- e.g. <code>int intArray[];</code> or <code>int[] intArray;</code>.</li>
+        <li><strong>Instantiation:</strong> declaring the variable does not create the array in memory. You must use the <code>new</code> keyword to allocate space.</li>
+        <li><strong>Dynamic Allocation:</strong> in Java, all arrays are dynamically allocated.</li>
+        <li><strong>Initialization:</strong> when allocated with <code>new</code>, numeric types are automatically initialized to zero, booleans to false, and reference types to null.</li>
+      </ul>
+      <div class="codebox">
+<pre><code class="language-java">int[] intArray;
+intArray = new int[5];   // instantiation -- allocates space, zero-filled
+
+int[] scores = new int[5];
+scores[0] = 90;
+scores[1] = 85;
+
+int[] grades = {90, 85, 78, 92, 88};</code></pre>
+      </div>
+
+      <h2>Multi-Dimensional Arrays</h2>
+      <ul>
+        <li><strong>Two-Dimensional Arrays:</strong> defined as an "array of arrays." Data is stored in rows and columns, similar to an Excel file. Syntax: <code>Data_Type[][] Array_Name = new int[Row_Size][Column_Size];</code>.</li>
+        <li><strong>Three-Dimensional Arrays:</strong> complex arrays defined as an array of two-dimensional arrays -- interpreted as having three dimensions: the number of tables/arrays, the number of rows, and the number of columns.</li>
+      </ul>
+      <div class="codebox">
+<pre><code class="language-java">int[][] seatMap = new int[3][4];
+seatMap[0][0] = 1;
+
+int[][] grid = {
+    {1, 2, 3},
+    {4, 5, 6}
+};</code></pre>
+      </div>
+
+      <div class="flowchart-diagram">
+        <svg viewBox="0 0 260 140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two dimensional array shown as a grid of rows and columns">
+          <rect x="20" y="20" width="60" height="30" fill="none" stroke="#04AA6D" stroke-width="2"/>
+          <rect x="80" y="20" width="60" height="30" fill="none" stroke="#04AA6D" stroke-width="2"/>
+          <rect x="140" y="20" width="60" height="30" fill="none" stroke="#04AA6D" stroke-width="2"/>
+          <rect x="20" y="50" width="60" height="30" fill="none" stroke="#04AA6D" stroke-width="2"/>
+          <rect x="80" y="50" width="60" height="30" fill="none" stroke="#04AA6D" stroke-width="2"/>
+          <rect x="140" y="50" width="60" height="30" fill="none" stroke="#04AA6D" stroke-width="2"/>
+          <text x="50" y="40" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#2D3748">1</text>
+          <text x="110" y="40" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#2D3748">2</text>
+          <text x="170" y="40" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#2D3748">3</text>
+          <text x="50" y="70" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#2D3748">4</text>
+          <text x="110" y="70" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#2D3748">5</text>
+          <text x="170" y="70" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#2D3748">6</text>
+          <text x="10" y="40" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#666">row0</text>
+          <text x="10" y="70" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#666">row1</text>
+          <text x="110" y="105" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#666">grid[row][column]</text>
+        </svg>
+      </div>
+
+      <h2>The Arrays Class in Java</h2>
+      <p>The <code>java.util.Arrays</code> class provides several predefined static methods to perform common tasks easily:</p>
+      <table class="ref-table">
+        <tr><th>Method</th><th>Purpose</th></tr>
+        <tr><td>binarySearch(Array, Key)</td><td>Searches for a specific value in a sorted array and returns its index</td></tr>
+        <tr><td>equals(Array1, Array2)</td><td>Returns true if both arrays have the same number of elements and all corresponding pairs are equal</td></tr>
+        <tr><td>fill(Array, Value)</td><td>Fills every element of an array with a specific value</td></tr>
+        <tr><td>sort(Array)</td><td>Rearranges the elements of an array into ascending order</td></tr>
+        <tr><td>toString(Array)</td><td>Returns a string representation of the array's contents</td></tr>
+      </table>
+      <div class="codebox">
+<pre><code class="language-java">import java.util.Arrays;
+
+int[] grades = {90, 85, 78, 92, 88};
+Arrays.sort(grades);
+System.out.println(Arrays.toString(grades)); // [78, 85, 88, 90, 92]</code></pre>
+      </div>
+
+      <h2>Benefits of the Arrays Class</h2>
+      <ul>
+        <li>It makes performing common operations on an array much easier.</li>
+        <li>It eliminates the need to use complicated loops for simple tasks like searching or sorting.</li>
+        <li>It prevents "reinventing the wheel" for standard array operations.</li>
+      </ul>
+    </section>
+
+    <section id="m10" class="module">
+      <h1>Module 10: Functions and Parameter Passing</h1>
+      <p>Module 10 explains how to divide complex programs into manageable pieces using methods.</p>
+
+      <h2>Core Concept of Methods</h2>
+      <p><strong>Methods</strong> (often called modules) are the building blocks of Java programs -- miniature programs that you can put together to form a larger application.</p>
+      <ul>
+        <li><strong>Focus and Debugging:</strong> you can focus on one specific part of a program at a time.</li>
+        <li><strong>Collaboration:</strong> different people can work on different methods simultaneously.</li>
+        <li><strong>Reusability:</strong> a method can be written once and used many times in different places or programs.</li>
+        <li><strong>Readability:</strong> methods reduce the complexity of the <code>main</code> method, making the overall code easier to read.</li>
+      </ul>
+
+      <h2>Types of Methods</h2>
+      <ul>
+        <li><strong>Predefined Methods:</strong> already written and provided by Java in class libraries. For example, the <code>Math</code> class contains methods like <code>abs(x)</code> (absolute value), <code>sqrt(x)</code> (square root), and <code>pow(x, y)</code> (power).</li>
+        <li><strong>User-Defined Methods:</strong> methods you create yourself to meet specific needs not covered by Java's libraries.</li>
+      </ul>
+
+      <h2>Categories of User-Defined Methods</h2>
+      <ul>
+        <li><strong>Value-Returning Methods:</strong> have a specific return data type and use a <code>return</code> statement to send a value back to the caller.</li>
+        <li><strong>Void Methods:</strong> do not have a return data type and do not use a <code>return</code> statement to send back a value.</li>
+      </ul>
+      <div class="codebox">
+<pre><code class="language-java">public static int add(int a, int b) {   // value-returning
+    return a + b;
+}
+
+public static void greet(String name) { // void
+    System.out.println("Hello, " + name);
+}</code></pre>
+      </div>
+
+      <h2>Method Syntax and Components</h2>
+      <table class="ref-table">
+        <tr><th>Component</th><th>Role</th></tr>
+        <tr><td>Modifiers</td><td>Define visibility and behavior (e.g. public, private, static). public allows a method to be called outside its class, while private restricts it to the same class.</td></tr>
+        <tr><td>Return Type</td><td>The data type of the value the method sends back (e.g. int, double, or void if nothing is returned).</td></tr>
+        <tr><td>Method Name</td><td>A Java identifier used to call the method.</td></tr>
+        <tr><td>Formal Parameter List</td><td>Variables declared in the method's heading that receive data.</td></tr>
+      </table>
+
+      <h2>Parameter Passing</h2>
+      <p>Java uses a mechanism called <strong>passing by value</strong>. When you pass an argument (like an <code>int</code>) into a method, only a copy of the value is passed. Any changes made to the parameters inside the method exist only within that method's scope -- the original values in the calling program remain unchanged after the method finishes executing.</p>
+      <div class="flowchart-diagram">
+        <svg viewBox="0 0 500 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pass by value diagram showing a copy of the value passed to the method, original variable unchanged">
+          <text x="100" y="25" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#666">caller</text>
+          <rect x="40" y="35" width="120" height="40" rx="4" fill="none" stroke="#04AA6D" stroke-width="2"/>
+          <text x="100" y="60" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#2D3748">total = 5</text>
+
+          <text x="380" y="25" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#666">method copy</text>
+          <rect x="320" y="35" width="120" height="40" rx="4" fill="none" stroke="#04AA6D" stroke-width="2"/>
+          <text x="380" y="60" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#2D3748">x = 5 → 999</text>
+
+          <line x1="160" y1="55" x2="315" y2="55" stroke="#04AA6D" stroke-width="2" stroke-dasharray="5,4"/>
+          <text x="240" y="45" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#666">copies value</text>
+
+          <text x="100" y="110" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#2D3748">total is still 5</text>
+          <text x="380" y="110" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#666">change stays local</text>
+        </svg>
+      </div>
+
+      <div class="codebox">
+<pre><code class="language-java">public static void modifyValue(int x) {
+    x = 999; // this does NOT affect the caller's variable
+}
+
+int total = add(4, 7);   // 11
+greet("Claus");          // Hello, Claus</code></pre>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer class="footer">
+  <p>©NAAP 2026-2027</p>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/java.min.js"></script>
+<script>hljs.highlightAll();</script>
+<script src="script.js"></script>
+</body>
+</html>

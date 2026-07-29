@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Java, From Scratch</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="landing.css">
+</head>
+<body>
+
+<header class="hero">
+  <nav class="hero-nav">
+    <span class="wordmark">Java<span class="wordmark-dot">Tutorial</span></span>
+    <a href="main.html" class="nav-link-top">Modules</a>
+  </nav>
+
+  <div class="hero-grid">
+    <div class="hero-text">
+      <p class="hero-kicker">a study companion, not a textbook</p>
+      <h1>Learn to think<br>in <span class="accent">Java.</span></h1>
+      <p class="hero-lede">Ten short modules. No lecture halls, no 40-page PDFs -- just the syntax and logic you actually need, explained the way a good study partner would explain it.</p>
+    </div>
+
+    <svg class="hero-art" viewBox="0 0 320 380" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <rect x="20" y="20" width="240" height="300" rx="4" fill="none" stroke="#04AA6D" stroke-width="2"/>
+      <circle cx="45" cy="50" r="4" fill="#04AA6D"/>
+      <circle cx="62" cy="50" r="4" fill="#04AA6D" opacity="0.5"/>
+      <circle cx="79" cy="50" r="4" fill="#04AA6D" opacity="0.3"/>
+      <line x1="40" y1="90" x2="220" y2="90" stroke="#bbb" stroke-width="1.5"/>
+      <line x1="40" y1="115" x2="180" y2="115" stroke="#bbb" stroke-width="1.5"/>
+      <line x1="40" y1="140" x2="200" y2="140" stroke="#04AA6D" stroke-width="1.5"/>
+      <line x1="60" y1="165" x2="170" y2="165" stroke="#bbb" stroke-width="1.5"/>
+      <line x1="60" y1="190" x2="150" y2="190" stroke="#bbb" stroke-width="1.5"/>
+      <line x1="40" y1="215" x2="210" y2="215" stroke="#04AA6D" stroke-width="1.5"/>
+      <line x1="40" y1="240" x2="130" y2="240" stroke="#bbb" stroke-width="1.5"/>
+      <ellipse cx="270" cy="345" rx="34" ry="12" fill="none" stroke="#04AA6D" stroke-width="2"/>
+      <path d="M240 300 Q236 330 250 345 Q265 356 290 345 Q302 332 300 300 Z" fill="none" stroke="#04AA6D" stroke-width="2"/>
+      <path d="M300 305 Q318 305 318 320 Q318 335 300 333" fill="none" stroke="#04AA6D" stroke-width="2"/>
+    </svg>
+  </div>
+</header>
+
+<section class="benefits">
+  <div class="code-bg" aria-hidden="true">
+    <pre class="code-type snippet-1"><span class="w" style="--d:0.00s">String</span> <span class="w" style="--d:0.25s">name</span> <span class="w" style="--d:0.50s">=</span> <span class="w tok-str" style="--d:0.75s">"Aviator"</span><span class="w" style="--d:1.00s">;</span>
+<span class="w tok-type" style="--d:1.25s">int</span> <span class="w" style="--d:1.50s">age</span> <span class="w" style="--d:1.75s">=</span> <span class="w tok-num" style="--d:2.00s">20</span><span class="w" style="--d:2.25s">;</span>
+<span class="w tok-type" style="--d:2.50s">boolean</span> <span class="w" style="--d:2.75s">enrolled</span> <span class="w" style="--d:3.00s">=</span> <span class="w tok-kw" style="--d:3.25s">true</span><span class="w" style="--d:3.50s">;</span></pre>
+
+    <pre class="code-type snippet-2"><span class="w tok-kw" style="--d:0.00s">public</span> <span class="w tok-name" style="--d:0.28s">Student</span><span class="w" style="--d:0.56s">(String</span> <span class="w" style="--d:0.84s">n,</span> <span class="w tok-type" style="--d:1.12s">int</span> <span class="w" style="--d:1.40s">a)</span> <span class="w" style="--d:1.68s">{</span>
+&nbsp;&nbsp;<span class="w tok-kw" style="--d:1.96s">this</span><span class="w" style="--d:2.24s">.name</span> <span class="w" style="--d:2.52s">=</span> <span class="w" style="--d:2.80s">n;</span>
+&nbsp;&nbsp;<span class="w tok-kw" style="--d:3.08s">this</span><span class="w" style="--d:3.36s">.age</span> <span class="w" style="--d:3.64s">=</span> <span class="w" style="--d:3.92s">a;</span>
+<span class="w" style="--d:4.20s">}</span></pre>
+
+    <pre class="code-type snippet-3"><span class="w tok-kw" style="--d:0.00s">for</span> <span class="w" style="--d:0.30s">(int</span> <span class="w" style="--d:0.60s">i</span> <span class="w" style="--d:0.90s">=</span> <span class="w tok-num" style="--d:1.20s">0</span><span class="w" style="--d:1.50s">;</span> <span class="w" style="--d:1.80s">i</span> <span class="w" style="--d:2.10s">&lt;</span> <span class="w tok-num" style="--d:2.40s">5</span><span class="w" style="--d:2.70s">;</span> <span class="w" style="--d:3.00s">i++)</span> <span class="w" style="--d:3.30s">{</span>
+&nbsp;&nbsp;<span class="w">System.out.</span><span class="w tok-fn" style="--d:3.60s">println</span><span class="w" style="--d:3.90s">(i);</span>
+<span class="w" style="--d:4.20s">}</span></pre>
+
+    <pre class="code-type snippet-4"><span class="w tok-kw" style="--d:0.00s">if</span> <span class="w" style="--d:0.32s">(gpa</span> <span class="w" style="--d:0.64s">&gt;=</span> <span class="w tok-num" style="--d:0.96s">3.0)</span> <span class="w" style="--d:1.28s">{</span>
+&nbsp;&nbsp;<span class="w">System.out.</span><span class="w tok-fn" style="--d:1.60s">println</span><span class="w" style="--d:1.92s">(</span><span class="w tok-str" style="--d:2.24s">"Passed"</span><span class="w" style="--d:2.56s">);</span>
+<span class="w" style="--d:2.88s">}</span></pre>
+
+    <pre class="code-type snippet-5"><span class="w tok-type" style="--d:0.00s">double</span> <span class="w tok-fn" style="--d:0.30s">average</span><span class="w" style="--d:0.60s">(int[]</span> <span class="w" style="--d:0.90s">scores)</span> <span class="w" style="--d:1.20s">{</span>
+&nbsp;&nbsp;<span class="w tok-kw" style="--d:1.50s">return</span> <span class="w" style="--d:1.80s">sum</span> <span class="w" style="--d:2.10s">/</span> <span class="w" style="--d:2.40s">scores.length;</span>
+<span class="w" style="--d:2.70s">}</span></pre>
+  </div>
+
+  <div class="benefits-main">
+    <h2>Why Learn Programming?</h2>
+    <div class="benefits-grid">
+
+      <div class="benefit-card">
+        <span class="index">01</span>
+        <div class="icon">🧠</div>
+        <h3>Sharpens Problem Solving</h3>
+        <p>Coding trains you to break big problems into small, logical steps -- a skill that carries over into everyday decision making.</p>
+      </div>
+
+      <div class="benefit-card">
+        <span class="index">02</span>
+        <div class="icon">💼</div>
+        <h3>Opens Career Doors</h3>
+        <p>Programming skills are in demand across nearly every industry, from software and finance to healthcare and design.</p>
+      </div>
+
+      <div class="benefit-card">
+        <span class="index">03</span>
+        <div class="icon">🛠️</div>
+        <h3>Build What You Imagine</h3>
+        <p>Turn ideas into working apps, tools, and websites instead of just imagining them.</p>
+      </div>
+
+      <div class="benefit-card">
+        <span class="index">04</span>
+        <div class="icon">⚙️</div>
+        <h3>Automate the Boring Stuff</h3>
+        <p>Write small scripts that handle repetitive tasks for you, saving hours of manual work.</p>
+      </div>
+
+      <div class="benefit-card">
+        <span class="index">05</span>
+        <div class="icon">📈</div>
+        <h3>Builds Patience and Persistence</h3>
+        <p>Debugging teaches you to stay calm, test ideas, and keep improving until something works.</p>
+      </div>
+
+      <div class="benefit-card">
+        <span class="index">06</span>
+        <div class="icon">🌐</div>
+        <h3>A Skill That Transfers</h3>
+        <p>Learning Java's core logic makes it far easier to pick up other languages later on.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="ticket">
+    <p class="ticket-eyebrow">module 01 is waiting</p>
+    <h2>Write your first program today.</h2>
+    <a href="main.html" class="cta-button">Let's start learning</a>
+  </div>
+</section>
+
+<footer class="footer">
+  <p>©NAAP 2026-2027</p>
+</footer>
+
+</body>
+</html>
